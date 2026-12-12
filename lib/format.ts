@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 /** Client-safe formatting helpers (no fs). */
 
 /** "15 דק׳", "7½ דק׳", "30 שנ׳". */
@@ -39,7 +40,43 @@ export function placeholderCaption(slug: string, title: string): string {
   return PLACEHOLDER_CAPTIONS[slug] ?? `${title.split(/[–-]/)[0].trim()} · צילום מלמעלה, אור יום`;
 }
 
-/** Per-photo crop inside the round plate (e.g. to keep burned-in text out of the circle). */
-export const PLATE_FOCUS: Record<string, { scale: number; origin: string }> = {
-  // Per-photo crop tweaks for the round plate / thumbnails. Empty: the AI photos are composed centre-first.
+/**
+ * Where the food sits in each photo, for round crops (the plate and the list thumbnails).
+ * x / y: the dish centre as a fraction of the photo's width / height. zoom: how much to enlarge so the food
+ * fills the circle. aspect: photo width / height (all current photos are 3:2).
+ */
+export const PLATE_FOCUS: Record<string, { x: number; y: number; zoom: number; aspect?: number }> = {
+  "minestrone.jpg": { x: 0.462, y: 0.49, zoom: 1.45 },
+  "peanut-butter-hot-wings.jpg": { x: 0.47, y: 0.5, zoom: 1.35 },
+  "french-onion-soup-2.jpg": { x: 0.345, y: 0.56, zoom: 1.45 },
+  "creamy-caramelised-onion-spaghetti-2.jpg": { x: 0.458, y: 0.485, zoom: 1.4 },
 };
+
+/**
+ * Inline style that centres a photo's dish inside a square/round box: the image is sized larger than the box
+ * and offset so the focus point lands in the middle. Without a focus entry the photo is simply centred.
+ */
+export function roundCropStyle(image: string): CSSProperties | undefined {
+  const f = PLATE_FOCUS[image];
+  if (!f) return undefined;
+  const aspect = f.aspect ?? 1.5;
+  // Never zoom out so far that the box shows past the photo's edge.
+  const minZoom = Math.max(
+    0.5 / (Math.min(f.x, 1 - f.x) * aspect),
+    0.5 / Math.min(f.y, 1 - f.y),
+    1 / aspect,
+  );
+  const z = Math.max(f.zoom, minZoom);
+  const w = z * aspect * 100;
+  const h = z * 100;
+  return {
+    width: `${w}%`,
+    height: `${h}%`,
+    left: `${50 - f.x * w}%`,
+    top: `${50 - f.y * h}%`,
+    right: "auto",
+    bottom: "auto",
+    maxWidth: "none",
+    objectFit: "fill",
+  };
+}

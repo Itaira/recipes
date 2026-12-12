@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore, ViewTransition } from "react";
 import { LogoMark } from "@/components/Logo";
 import { IconClose, IconClock, IconFilter, IconPlate, IconRows, IconSearch, IconTiles, IconTimer } from "@/components/Icons";
-import { countLabel, formatServings, PLATE_FOCUS, placeholderCaption } from "@/lib/format";
+import { countLabel, formatServings, placeholderCaption, roundCropStyle } from "@/lib/format";
 import { useKitchen } from "@/lib/kitchen";
 import type { RecipeSummary } from "@/lib/recipes";
 
@@ -55,22 +55,13 @@ function RecipeTile({ r, index, total }: { r: RecipeSummary; index: number; tota
         <ViewTransition name={`plate-${r.slug}`} share="morph" default="none">
           <div className={`relative overflow-hidden bg-sand-deep ${wide ? "aspect-[16/10]" : "aspect-[4/3] lg:aspect-[16/12.4]"}`}>
             {r.image ? (
-              <div
-                className="absolute inset-0"
-                style={
-                  PLATE_FOCUS[r.image]
-                    ? { transform: `scale(${PLATE_FOCUS[r.image].scale})`, transformOrigin: PLATE_FOCUS[r.image].origin }
-                    : undefined
-                }
-              >
-                <Image
-                  src={`/images/${r.image}`}
-                  alt={r.title}
-                  fill
-                  sizes="(min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw"
-                  className="tile-photo object-cover"
-                />
-              </div>
+              <Image
+                src={`/images/${r.image}`}
+                alt={r.title}
+                fill
+                sizes="(min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw"
+                className="tile-photo object-cover"
+              />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
                 <LogoMark className="size-12 opacity-70" />
@@ -158,16 +149,7 @@ function RecipeRow({ r }: { r: RecipeSummary }) {
       >
         <span className="relative size-16 shrink-0 overflow-hidden rounded-full bg-sand-deep shadow-[0_0_0_2px_var(--paper),0_0_0_3.5px_var(--cobalt)]">
           {r.image ? (
-            <span
-              className="absolute inset-0"
-              style={
-                PLATE_FOCUS[r.image]
-                  ? { transform: `scale(${PLATE_FOCUS[r.image].scale})`, transformOrigin: PLATE_FOCUS[r.image].origin }
-                  : undefined
-              }
-            >
-              <Image src={`/images/${r.image}`} alt="" fill sizes="64px" className="object-cover" />
-            </span>
+            <Image src={`/images/${r.image}`} alt="" fill sizes="96px" className="object-cover" style={roundCropStyle(r.image)} />
           ) : (
             <LogoMark className="absolute inset-0 m-auto size-8 opacity-70" />
           )}

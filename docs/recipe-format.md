@@ -23,10 +23,12 @@ The user sends a recipe in any shape: pasted text, a link, a photo, a rough list
      editorial food photography for a cookbook, landscape 3:2. … Soft natural daylight from the side,
      gentle shadows, shallow depth of field, shot at a 45-degree angle. Warm sand-coloured linen
      tablecloth, with hand-painted cobalt-blue and white Jerusalem-style ceramics. Warm, appetizing,
-     realistic colours. No text, no logos, no people, no hands." Save at 1600px wide, JPEG 82, and set
+     realistic colours. No text, no logos, no people, no hands." Save at 1600px wide, JPEG 82 (when replacing a photo, use a new file name such as `<slug>-2.jpg` so cached copies can't stick), and set
      `imageCredit` to "נוצר בבינה מלאכותית (Gemini)".
    - Never use a source site's photo or a video frame (compliance.md), and never a photo of a different dish.
      Until a photo exists, leave `image` out (the card shows a placeholder).
+   - Add the dish's centre and a zoom to `PLATE_FOCUS` in `lib/format.ts` so the round plate and the list
+     thumbnail show the food centred (x / y as fractions of the photo; zoom ≈ 1.35–1.45 fills the plate).
 5. Fill `ingredientIndex`: one plain Hebrew name per ingredient (no amounts or prep), reusing the exact names
    already used in other recipes (e.g. always "בצל", "שום", "פלפל שחור"), so the home-page ingredient filter
    groups them. Run `grep -h -A40 '"ingredientIndex"' recipes/*.json` to see existing names.

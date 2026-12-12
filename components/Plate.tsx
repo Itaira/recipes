@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ViewTransition, type CSSProperties } from "react";
-import { PLATE_FOCUS } from "@/lib/format";
+import { roundCropStyle } from "@/lib/format";
 
 const LEAVES = 20;
 
@@ -67,7 +67,6 @@ export default function Plate({
   intro,
   pendingLabel = true,
 }: PlateProps) {
-  const focus = image ? PLATE_FOCUS[image] : undefined;
   const R = 52;
   const C = 2 * Math.PI * R;
   const p = Math.min(1, Math.max(0, progress ?? 0));
@@ -86,7 +85,7 @@ export default function Plate({
                 fill
                 priority={priority}
                 sizes={sizes}
-                style={focus ? { transform: `scale(${focus.scale})`, transformOrigin: focus.origin } : undefined}
+                style={roundCropStyle(image)}
               />
             ) : (
               <div className="plate-placeholder" role="img" aria-label={pendingLabel ? `${alt} (תמונה בהכנה)` : alt} />
