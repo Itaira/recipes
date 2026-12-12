@@ -50,6 +50,7 @@ export const PLATE_FOCUS: Record<string, { x: number; y: number; zoom: number; a
   "peanut-butter-hot-wings.jpg": { x: 0.47, y: 0.5, zoom: 1.35 },
   "french-onion-soup-2.jpg": { x: 0.345, y: 0.56, zoom: 1.45 },
   "creamy-caramelised-onion-spaghetti-2.jpg": { x: 0.458, y: 0.485, zoom: 1.4 },
+  "beer-braised-beef.jpg": { x: 0.44, y: 0.51, zoom: 1.4 },
 };
 
 /**
