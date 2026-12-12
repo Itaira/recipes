@@ -17,14 +17,22 @@ The user sends a recipe in any shape: pasted text, a link, a photo, a rough list
    source's own step times are fine.
 4. **Every recipe gets a photo** in `public/images/<slug>.jpg` (≤1400px wide, JPEG), with
    `image` and `imageCredit` set. Where to get it, in order:
-   - a photo the user sends;
-   - the source's own photo of the finished dish (for a video, a paused frame of the finished
-     dish, cropped to leave out the player UI);
-   - otherwise leave `image` out (the card shows a placeholder) and tell the user. Never use a
-     photo of a different dish.
-5. Set `addedOn` to today's date (YYYY-MM-DD).
-6. Run `npm run build`. It fails with a clear message if a recipe file is malformed.
-7. Commit, then deploy (`vercel deploy --prod`) and give the user the link.
+   - a photo the user sends, or
+   - an AI photo: write a prompt in the site's style and give it to the user to generate in Gemini
+     (AI Gateway needs a card on the account, which the user declined). Style suffix: "Professional
+     editorial food photography for a cookbook, landscape 3:2. … Soft natural daylight from the side,
+     gentle shadows, shallow depth of field, shot at a 45-degree angle. Warm sand-coloured linen
+     tablecloth, with hand-painted cobalt-blue and white Jerusalem-style ceramics. Warm, appetizing,
+     realistic colours. No text, no logos, no people, no hands." Save at 1600px wide, JPEG 82, and set
+     `imageCredit` to "נוצר בבינה מלאכותית (Gemini)".
+   - Never use a source site's photo or a video frame (compliance.md), and never a photo of a different dish.
+     Until a photo exists, leave `image` out (the card shows a placeholder).
+5. Fill `ingredientIndex`: one plain Hebrew name per ingredient (no amounts or prep), reusing the exact names
+   already used in other recipes (e.g. always "בצל", "שום", "פלפל שחור"), so the home-page ingredient filter
+   groups them. Run `grep -h -A40 '"ingredientIndex"' recipes/*.json` to see existing names.
+6. Set `addedOn` to today's date (YYYY-MM-DD).
+7. Run `npm run build`. It fails with a clear message if a recipe file is malformed.
+8. Commit, then deploy (`vercel deploy --prod`) and give the user the link.
 
 ## Fields
 
@@ -33,7 +41,8 @@ The user sends a recipe in any shape: pasted text, a link, a photo, a rough list
 | `title` | yes | |
 | `addedOn` | yes | `YYYY-MM-DD` |
 | `ingredients` | yes | List of strings, **or** list of groups `{ "title": "For the sauce", "items": [...] }` |
-| `steps` | yes | Same shape as `ingredients`. Steps are numbered continuously across groups |
+| `ingredientIndex` | yes (new recipes) | Plain names for the filter, e.g. `["בצל", "שום", "שמנת"]`. Same spelling across recipes |
+| `steps` | yes | Same shape as `ingredients`; each item a string or `{ "text": "…", "minutes": 15 }` (minutes only when the source gives a time → step timer). Numbered continuously across groups |
 | `description` | no | One or two sentences; shown on the card |
 | `tags` | no | Lowercased automatically. Prefer reusing existing tags (meal, cuisine, diet, main ingredient) |
 | `servings`, `prepTime`, `cookTime`, `totalTime` | no | Free text, e.g. `"4"`, `"כשעה ו-40 דקות"`. A plain-number `servings` is shown as "4 מנות" |
@@ -42,7 +51,7 @@ The user sends a recipe in any shape: pasted text, a link, a photo, a rough list
 | `image` | yes* | File name in `public/images`. Build fails if the file is missing. *Leave out only when no photo of the dish exists yet |
 | `imageCredit` | with image | Shown as "צילום: …" under the photo |
 
-Search covers title, description, tags and ingredient text.
+Search covers title, description, tags, ingredient text and `ingredientIndex`.
 
 ## Example
 

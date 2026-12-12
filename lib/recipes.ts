@@ -12,6 +12,17 @@ export type Group = {
   items: string[];
 };
 
+/** One method step. `minutes` (from the source's own text) gives the step a timer. */
+export type Step = {
+  text: string;
+  minutes?: number;
+};
+
+export type StepGroup = {
+  title?: string;
+  items: Step[];
+};
+
 export type Recipe = {
   slug: string;
   title: string;
@@ -23,8 +34,10 @@ export type Recipe = {
   totalTime?: string;
   source?: string;
   ingredients: Group[];
-  steps: Group[];
+  steps: StepGroup[];
   notes?: string[];
+  /** Plain ingredient names for the filter ("בצל", not "1 בצל גדול, קצוץ"). Same name across recipes. */
+  ingredientIndex: string[];
   /** File name in public/images, e.g. "shakshuka.jpg". */
   image?: string;
   /** Who took the photo / where it came from. */
@@ -34,10 +47,12 @@ export type Recipe = {
 
 export type RecipeSummary = Pick<
   Recipe,
-  "slug" | "title" | "description" | "tags" | "totalTime" | "cookTime" | "servings" | "image" | "addedOn"
+  "slug" | "title" | "description" | "tags" | "totalTime" | "cookTime" | "servings" | "image" | "addedOn" | "ingredientIndex"
 > & {
   /** Lower-cased text used by the search box. */
   searchText: string;
+  stepCount: number;
+  timerCount: number;
 };
 
 const RECIPES_DIR = path.join(process.cwd(), "recipes");
@@ -74,6 +89,33 @@ function groups(file: string, value: unknown, key: string): Group[] {
   });
 }
 
+function step(file: string, value: unknown, key: string): Step {
+  if (typeof value === "string" && value.trim()) return { text: value.trim() };
+  if (typeof value === "object" && value !== null) {
+    const v = value as Record<string, unknown>;
+    if (typeof v.text !== "string" || !v.text.trim()) fail(file, `"${key}.text" must be a non-empty string`);
+    if (v.minutes !== undefined && (typeof v.minutes !== "number" || !(v.minutes > 0) || v.minutes > 24 * 60)) {
+      fail(file, `"${key}.minutes" must be a positive number of minutes`);
+    }
+    return { text: v.text.trim(), minutes: v.minutes as number | undefined };
+  }
+  fail(file, `"${key}" must be a string or { text, minutes }`);
+}
+
+/** Steps: a flat list, or { title?, items } groups; each item a string or { text, minutes }. */
+function stepGroups(file: string, value: unknown): StepGroup[] {
+  if (!Array.isArray(value) || value.length === 0) fail(file, `"steps" must be a non-empty list`);
+  const isGroup = (v: unknown) => typeof v === "object" && v !== null && "items" in v;
+  if (!value.some(isGroup)) return [{ items: value.map((v, i) => step(file, v, `steps[${i}]`)) }];
+  return value.map((g, i) => {
+    if (!isGroup(g)) fail(file, `"steps[${i}]" must be a group object (don't mix groups and steps)`);
+    const group = g as Record<string, unknown>;
+    const title = group.title === undefined ? undefined : optionalString(file, group, "title");
+    if (!Array.isArray(group.items) || group.items.length === 0) fail(file, `"steps[${i}].items" must be a non-empty list`);
+    return { title, items: group.items.map((v, j) => step(file, v, `steps[${i}].items[${j}]`)) };
+  });
+}
+
 function parse(file: string, raw: string): Recipe {
   let data: Record<string, unknown>;
   try {
@@ -106,8 +148,12 @@ function parse(file: string, raw: string): Recipe {
     totalTime: optionalString(file, data, "totalTime"),
     source: optionalString(file, data, "source"),
     ingredients: groups(file, data.ingredients, "ingredients"),
-    steps: groups(file, data.steps, "steps"),
+    steps: stepGroups(file, data.steps),
     notes: data.notes === undefined ? undefined : stringList(file, data.notes, "notes"),
+    ingredientIndex:
+      data.ingredientIndex === undefined
+        ? []
+        : [...new Set(stringList(file, data.ingredientIndex, "ingredientIndex"))],
     image,
     imageCredit: optionalString(file, data, "imageCredit"),
     addedOn,
@@ -145,10 +191,14 @@ export function getSummaries(): RecipeSummary[] {
     servings: r.servings,
     image: r.image,
     addedOn: r.addedOn,
+    ingredientIndex: r.ingredientIndex,
+    stepCount: r.steps.reduce((n, g) => n + g.items.length, 0),
+    timerCount: r.steps.reduce((n, g) => n + g.items.filter((s) => s.minutes).length, 0),
     searchText: [
       r.title,
       r.description,
       r.tags.join(" "),
+      r.ingredientIndex.join(" "),
       ...r.ingredients.flatMap((g) => g.items),
     ]
       .join(" ")

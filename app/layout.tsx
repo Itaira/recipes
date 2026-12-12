@@ -1,36 +1,68 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { Fraunces, IBM_Plex_Sans_Hebrew, Noto_Serif_Hebrew } from "next/font/google";
+import { Logo } from "@/components/Logo";
 import "./globals.css";
 
-const heebo = Heebo({
-  variable: "--font-heebo",
+const notoSerif = Noto_Serif_Hebrew({
+  variable: "--font-noto-serif",
   subsets: ["hebrew", "latin"],
+  weight: "variable",
 });
 
-const frankRuhl = Frank_Ruhl_Libre({
-  variable: "--font-frank-ruhl",
+const plex = IBM_Plex_Sans_Hebrew({
+  variable: "--font-plex",
   subsets: ["hebrew", "latin"],
+  weight: ["400", "500", "600"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://recipes-azure-seven.vercel.app"),
-  title: { default: "ספר המתכונים", template: "%s · ספר המתכונים" },
-  description: "אוסף המתכונים שלי.",
+  title: { default: "Recipes · המתכונים שלי", template: "%s · Recipes" },
+  description: "המתכונים שלי: מסודרים, מוסברים ומוכנים לבישול, עם טיימר לכל שלב.",
+  robots: { index: false, follow: false },
+  openGraph: { siteName: "Recipes", locale: "he_IL", type: "website" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F3EADB",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} ${frankRuhl.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">
-        <header className="no-print border-b border-line">
-          <div className="mx-auto max-w-5xl px-5 py-4">
-            <Link href="/" className="font-serif text-2xl font-bold tracking-tight">
-              ספר המתכונים
+    <html
+      lang="he"
+      dir="rtl"
+      suppressHydrationWarning
+      className={`${notoSerif.variable} ${plex.variable} ${fraunces.variable} antialiased`}
+    >
+      <body className="flex min-h-svh flex-col">
+        <a href="#main" className="skip-link">
+          דילוג לתוכן
+        </a>
+        <header className="no-print relative z-20">
+          <div className="mx-auto flex max-w-[1312px] items-center justify-between px-5 py-4 md:px-10 md:py-6">
+            <Link href="/" className="-m-2 rounded-[4px] p-2" transitionTypes={["nav-back"]}>
+              <Logo className="h-9 w-auto md:h-11" />
             </Link>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8">{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <footer className="no-print bg-paper">
+          <div className="ceramic-rule" aria-hidden="true" />
+          <div className="mx-auto flex max-w-[1312px] flex-col items-start gap-4 px-5 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-10">
+            <p>אתר אישי · התמונות נוצרו בבינה מלאכותית</p>
+            <Logo className="h-8 w-auto" />
+          </div>
+        </footer>
       </body>
     </html>
   );

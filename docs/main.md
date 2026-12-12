@@ -1,11 +1,50 @@
-# Recipe Box: project overview
+# Recipes: project overview
+
+## Redesign in progress (building-client-websites)
+| Phase | Output | Status |
+|---|---|---|
+| 1 Discovery | [brief.md](brief.md) | done |
+| 2 Market research | [research/inspiration.md](research/inspiration.md) | done |
+| 3 Legal | [compliance.md](compliance.md) | done |
+| 4 Directions | [a](directions/a.md) · [b](directions/b.md) · [c](directions/c.md) | done |
+| 5 Architecture | [architecture.md](architecture.md) | done |
+| 6 Variations | [variant-brief.md](variant-brief.md), `variants/{a,b,c}/` (git-ignored; previews in each `preview/`) | built 2026-12-12 |
+| Pick (2026-12-13) | **A · Ceramic Table**, home grid laid out like B's tiles, "lighter, smoother, faster" with no scroll animation | done |
+| 7 Full build | A moved into the main app ([variant-a.md](variant-a.md) for where things live) | done, not deployed |
+| 8–9 | review checklist, fresh-eyes check, handoff | pending |
+
+Restart a variation: `cd variants/<x> && npx next start -p 410<1|2|3>` (already built).
+
+Photos (2026-12-13): all 4 recipes have AI photos made by the user in Gemini from the prompts in direction A's
+art direction (sand linen, cobalt-and-white ceramics), saved as `public/images/<slug>.jpg` at 1600px. The borrowed
+photos (hashulchan, the reel frame) are gone. New recipes: same style, see recipe-format.md step 4.
+
+Icon (2026-12-13): `app/icon.svg` is a cream ceramic plate seen from above (cobalt rim of 12 almond leaves + dots,
+sand well, 8-petal cobalt flower). `app/apple-icon.png` (180px, plate on sand) for the iPhone home screen, rendered
+from the SVG with headless Chrome. The logo itself is unchanged.
+
 
 A personal recipe organizer hosted on Vercel. The user sends recipes to Claude; Claude adds
 them as files and redeploys. There is no database, login, or in-app editing.
 
-## Current state (2026-12-12)
+## Design decisions (2026-12-13)
+- **Direction A** (sand, cobalt, pomegranate; Noto Serif Hebrew + IBM Plex Sans Hebrew; lowercase Fraunces
+  "recıpes" logo whose i-dot is the timer mark). Recipe page and home hero keep the ceramic plate.
+- **Home grid = B's layout in A's style**: rows alternate wide (7/12) + narrow (5/12); a lone last tile spans the
+  row; photos lead the order. The plate's progress ring shrinks to a small rim badge on each tile.
+- **Light and fast, by the user's request**: no GSAP, no Lenis, no scroll-driven animation, no 3D. Motion is only
+  tap feedback (≤ 400ms CSS), the timer rings, the cooking-view step slide (200ms) and the native View Transition
+  from tile to recipe plate (320ms). JS chunks 684 KB vs 812 KB in variant A.
+- **Compact view on phones** (2026-12-13): a "כרטיסים / רשימה" toggle above the grid (below md only). The list
+  shows 88px rows: plate-rimmed round thumbnail, title, time, timers, progress. Choice kept in localStorage
+  (`recipes:view`) via `useSyncExternalStore`; desktop always shows the tiles.
+- **Filter button beside the search bar** (2026-12-13) replaces the tag-chip row: opens a panel with every
+  ingredient (from each recipe's `ingredientIndex`, with counts and a search field) plus the tags as "סוג".
+  Filters combine with AND. When closed, active filters show as removable chips; the button shows their count.
 
-- Deployed to production with 4 recipes (all Hebrew). Minestrone and wings have no photo yet.
+## State before the redesign (2026-12-12)
+
+- Deployed to production with 4 recipes (all Hebrew).
 - Whole site is Hebrew, right-to-left (`<html lang="he" dir="rtl">`), fonts Heebo (body) and
   Frank Ruhl Libre (headings).
 - Every card and recipe page shows the dish photo (`public/images/`), with a placeholder if missing.
@@ -26,6 +65,8 @@ them as files and redeploys. There is no database, login, or in-app editing.
   render the not-found page (HTTP 200 with `noindex`, which is how streaming responses behave
   under Cache Components).
 - `components/IngredientList.tsx`, `components/PrintButton.tsx`: small client islands.
+- Steps are `{ text, minutes? }` after loading; `minutes` gives a step a timer (from the source's own times only).
+- Motion/3D deps installed for the redesign: gsap + @gsap/react, lenis, three, @react-three/fiber, drei, rapier.
 - Photos: `public/images/<slug>.jpg`, rendered with `next/image` (Vercel resizes them). The
   recipe page also uses the photo as its Open Graph image, so shared links show a preview
   (`metadataBase` in `app/layout.tsx` is the production URL).
@@ -37,6 +78,9 @@ them as files and redeploys. There is no database, login, or in-app editing.
   Revisit if in-app editing or uploads from a phone are wanted (would need a Marketplace DB).
 - **No quantity scaling**: free-text ingredients keep the user's wording exactly; parsing
   units reliably is out of scope for now.
+- **Stay personal and data-free** (no forms, analytics, embeds, cookies) so no privacy policy,
+  cookie banner or formal accessibility statement is needed; build WCAG 2.2 AA anyway.
+  Details and build list: [compliance.md](compliance.md) (not legal advice).
 
 ## Deploying
 

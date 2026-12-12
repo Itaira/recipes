@@ -1,50 +1,388 @@
 @import "tailwindcss";
 
+/* Direction A · Ceramic Table. Tokens from docs/directions/a.md (contrast checked there). */
 :root {
-  --background: #faf6ef;
-  --surface: #ffffff;
-  --foreground: #2b2420;
-  --muted: #7a6d63;
-  --line: #e8dfd2;
-  --accent: #b5502d;
-  --accent-soft: #f4e3d9;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1a1614;
-    --surface: #241f1c;
-    --foreground: #f1e9e1;
-    --muted: #a89a8e;
-    --line: #3a322d;
-    --accent: #e0825c;
-    --accent-soft: #3a2820;
-  }
+  --sand: #f3eadb;
+  --sand-deep: #e9dcc6;
+  --paper: #fffdf8;
+  --cobalt: #1f3f8c;
+  --cobalt-soft: #dfe4f1;
+  --ink: #23201c;
+  --muted: #6b6157;
+  --pomegranate: #b3263b;
+  --olive: #5e6b3a;
+  --line: #d9cbb3;
+  --ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-paper: var(--paper);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-pomegranate: var(--pomegranate);
+  --color-olive: var(--olive);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-heebo);
-  --font-serif: var(--font-frank-ruhl);
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), serif;
+  --font-logo: var(--font-fraunces), serif;
+  --radius-ui: 4px;
+}
+
+@layer base {
+html {
+  background: var(--sand);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pomegranate);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--cobalt);
+  color: var(--paper);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-ui);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+}
+
+@layer components {
+/* ---------- Logo ---------- */
+.wordmark-text {
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  fill: var(--cobalt);
+}
+
+/* ---------- Ceramic pattern rule (Armenian-ceramic border) ---------- */
+.ceramic-rule {
+  height: 22px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22' viewBox='0 0 56 22'%3E%3Cpath d='M0 1.5h56M0 20.5h56' stroke='%231F3F8C' stroke-width='1.2'/%3E%3Cpath d='M14 5.5l5.5 5.5-5.5 5.5-5.5-5.5z' fill='%231F3F8C'/%3E%3Ccircle cx='14' cy='11' r='1.4' fill='%23FFFDF8'/%3E%3Cg fill='%235E6B3A'%3E%3Ccircle cx='42' cy='7.6' r='1.7'/%3E%3Ccircle cx='42' cy='14.4' r='1.7'/%3E%3Ccircle cx='38.6' cy='11' r='1.7'/%3E%3Ccircle cx='45.4' cy='11' r='1.7'/%3E%3C/g%3E%3Ccircle cx='28' cy='11' r='1' fill='%231F3F8C'/%3E%3Ccircle cx='0' cy='11' r='1' fill='%231F3F8C'/%3E%3Ccircle cx='56' cy='11' r='1' fill='%231F3F8C'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* ---------- Plate ---------- */
+.plate {
+  position: relative;
+  width: var(--plate);
+  aspect-ratio: 1;
+  flex: none;
+}
+.plate-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.7) inset,
+    0 34px 48px -26px rgba(35, 32, 28, 0.45),
+    0 10px 18px -10px rgba(35, 32, 28, 0.25);
+  background: var(--paper);
+}
+.plate-rot,
+.plate-turn {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.plate-turn {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.plate-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate-well {
+  position: absolute;
+  inset: 13.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--sand-deep);
+  box-shadow: 0 0 0 1px rgba(31, 63, 140, 0.25);
+}
+.plate-well img {
+  object-fit: cover;
+}
+.plate-well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 6px 14px rgba(35, 32, 28, 0.28), inset 0 -2px 6px rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+.plate-glaze {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(35, 32, 28, 0.1) 100%);
+  mix-blend-mode: soft-light;
+}
+.plate-placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 253, 248, 0.0) 0 30%, rgba(255, 253, 248, 0) 30%),
+    repeating-radial-gradient(circle at 50% 50%, #ead9bd 0 7px, #e3cfae 7px 8px);
+}
+.plate-caption {
+  position: absolute;
+  inset: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  text-align: center;
+  color: var(--ink);
+  font-size: clamp(0.72rem, calc(var(--plate) * 0.045), 1rem);
+  line-height: 1.35;
+  pointer-events: none;
+}
+.plate-caption small {
+  color: var(--muted);
+  font-size: 0.85em;
+  border-top: 1px solid rgba(31, 63, 140, 0.35);
+  padding-top: 0.3em;
+}
+.plate-ring {
+  position: absolute;
+  inset: -4.5%;
+  width: 109%;
+  height: 109%;
+  pointer-events: none;
+  overflow: visible;
+}
+.plate-ring .arc {
+  transition: stroke-dashoffset 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+a:hover .plate-turn,
+a:focus-visible .plate-turn,
+.card:hover .plate-turn {
+  transform: rotate(-14deg);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-ui);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: #183270;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--cobalt);
+  box-shadow: inset 0 0 0 1.5px var(--cobalt);
+}
+.btn-secondary:hover {
+  background: var(--cobalt-soft);
+}
+.btn-quiet {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  color: var(--cobalt);
+  font-weight: 500;
+}
+.btn-quiet:hover {
+  background: var(--cobalt-soft);
+}
+.btn-timer {
+  background: var(--pomegranate);
+  color: #fff;
+}
+.btn-timer:hover {
+  background: #951d30;
+}
+
+/* ---------- Text link with drawn underline ---------- */
+.ink-link {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ink-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Timer ring ---------- */
+.timer-done-pulse {
+  animation: ring-pulse 450ms ease-out 2;
+}
+@keyframes ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+.step-flash::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--pomegranate);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  animation: step-flash 1.4s var(--ease-drift) 1;
+}
+@keyframes step-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  60% {
+    opacity: 1;
+  }
+  40%,
+  80% {
+    opacity: 0.25;
+  }
+}
+
+}
+
+/* ---------- Toast / dock enter ---------- */
+.slide-up-in {
+  animation: slide-up-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes slide-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- View transitions: card plate → hero plate ---------- */
+::view-transition-group(.morph) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+/* ---------- Light, fast feedback (no scroll-driven motion anywhere) ---------- */
+.tile {
+  transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+}
+.tile:hover {
+  box-shadow: inset 0 0 0 1.5px var(--cobalt);
+}
+.tile:active {
+  transform: scale(0.99);
+}
+.tile-photo {
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tile:hover .tile-photo {
+  transform: scale(1.03);
+}
+.step-in {
+  animation: step-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-18px * var(--dir, 1)));
+  }
+}
+
+/* ---------- Reduced motion: everything instant ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 @media print {
   .no-print {
     display: none !important;
-  }
-  body {
-    background: white;
-    color: black;
   }
 }
