@@ -19,6 +19,15 @@ Photos (2026-12-13): all 4 recipes have AI photos made by the user in Gemini fro
 art direction (sand linen, cobalt-and-white ceramics), saved as `public/images/<slug>.jpg` at 1600px. The borrowed
 photos (hashulchan, the reel frame) are gone. New recipes: same style, see recipe-format.md step 4.
 
+Mom's recipes (2026-12-13): 29 recipes from links mom sent, all tagged **"אמא"** (a chip in the filter panel's
+"סוג" group). Steps rewritten in our own words, credit link in `source`, timers only from the source's own times.
+Photo prompts for all 29: [photo-prompts.md](photo-prompts.md). Five links couldn't be read and were skipped:
+- Shufersal magazine "לביבות פירה ובשר רכות ומטריפות" (magazine closed; redirects to the shop)
+- imaot.co.il/Book/Page/113344 and /117630 (site not loading)
+- foodisgood.co.il "quick-olive-muffins" (site not loading)
+- mamarecipes.co.il "מוס גבינה ולוטוס משגע לשבועות" (404)
+The 10dakot spinach pashtida link appeared twice (identical page), added once.
+
 Icon (2026-12-13): `app/icon.svg` is a cream ceramic plate seen from above (cobalt rim of 12 almond leaves + dots,
 sand well, 8-petal cobalt flower). `app/apple-icon.png` (180px, plate on sand) for the iPhone home screen, rendered
 from the SVG with headless Chrome. The logo itself is unchanged.
