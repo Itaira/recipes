@@ -46,11 +46,11 @@ function RecipeTile({ r, index, total }: { r: RecipeSummary; index: number; tota
   const wide = cls !== "lg:col-span-5";
 
   return (
-    <li className={cls}>
+    <li className={`min-w-0 ${cls}`}>
       <Link
         href={`/recipes/${r.slug}`}
         transitionTypes={["nav-forward"]}
-        className="tile group flex h-full flex-col overflow-hidden rounded-[4px] bg-paper shadow-[inset_0_0_0_1px_var(--line)]"
+        className="tile group flex h-full min-w-0 flex-col overflow-hidden rounded-[4px] bg-paper shadow-[inset_0_0_0_1px_var(--line)]"
       >
         <ViewTransition name={`plate-${r.slug}`} share="morph" default="none">
           <div className={`relative overflow-hidden bg-sand-deep ${wide ? "aspect-[16/10]" : "aspect-[4/3] lg:aspect-[16/12.4]"}`}>
@@ -70,8 +70,8 @@ function RecipeTile({ r, index, total }: { r: RecipeSummary; index: number; tota
             )}
           </div>
         </ViewTransition>
-        <div className="flex flex-1 flex-col border-t-2 border-cobalt p-5 sm:p-7">
-          <div className="flex items-baseline gap-4 text-sm">
+        <div className="flex min-w-0 flex-1 flex-col border-t-2 border-cobalt p-5 sm:p-7">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
             <span className="tnum font-serif text-base font-semibold text-cobalt">{String(index + 1).padStart(2, "0")}</span>
             {r.tags.length > 0 && <span className="text-olive">{r.tags.join(" · ")}</span>}
             {progress > 0 && (
@@ -278,8 +278,8 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
     <>
       <section id="recipes" aria-labelledby="all-title" className="scroll-mt-4 bg-paper">
         <div className="ceramic-rule" aria-hidden="true" />
-        <div className="mx-auto grid max-w-[1312px] gap-8 px-5 py-12 md:grid-cols-12 md:gap-10 md:px-10 md:py-16">
-          <div className="md:col-span-4">
+        <div className="mx-auto grid max-w-[1312px] grid-cols-1 gap-8 px-5 py-12 md:grid-cols-12 md:gap-10 md:px-10 md:py-16">
+          <div className="min-w-0 md:col-span-4">
             <h2 id="all-title" className="font-serif text-[2.5rem] leading-tight font-bold text-cobalt md:text-5xl">
               כל המתכונים
             </h2>
@@ -287,7 +287,7 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
               {recipes.length} מתכונים, {recipes.reduce((n, r) => n + r.timerCount, 0)} שלבים עם טיימר
             </p>
           </div>
-          <div className="md:col-span-8">
+          <div className="min-w-0 md:col-span-8">
             <label htmlFor="recipe-search" className="sr-only">
               חיפוש מתכונים
             </label>
@@ -461,7 +461,7 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
                   ))}
                 </ul>
               )}
-              <ul className={`grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-7 ${view === "list" ? "max-md:hidden" : ""}`}>
+              <ul className={`grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-7 ${view === "list" ? "max-md:hidden" : ""}`}>
                 {visible.map((r, i) => (
                   <RecipeTile key={r.slug} r={r} index={i} total={visible.length} />
                 ))}
