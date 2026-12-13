@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Fraunces, IBM_Plex_Sans_Hebrew, Noto_Serif_Hebrew } from "next/font/google";
 import { Logo } from "@/components/Logo";
+import NoZoom from "@/components/NoZoom";
 import "./globals.css";
 
 const notoSerif = Noto_Serif_Hebrew({
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${notoSerif.variable} ${plex.variable} ${fraunces.variable} antialiased`}
     >
       <body className="flex min-h-svh flex-col">
+        <NoZoom />
         <a href="#main" className="skip-link">
           דילוג לתוכן
         </a>

@@ -31,10 +31,11 @@ ones have `PLATE_FOCUS` entries. Originals are kept in `~/Downloads/gemini-used/
 - mamarecipes.co.il "מוס גבינה ולוטוס משגע לשבועות" (404)
 The 10dakot spinach pashtida link appeared twice (identical page), added once.
 
-Zoom (2026-12-13): page zoom is off at the user's request (viewport `maximum-scale=1, user-scalable=no` in
-`app/layout.tsx`), double-tap zoom off (`touch-action: manipulation`), and `overflow-x: clip` on html/body so nothing
-can widen the page. Reason: on Chrome for iPhone, tapping the "אמא" toggle left the page zoomed out. Trade-off:
-Android users can't pinch-zoom (iOS still allows it).
+Zoom (2026-12-13): all zoom is off at the user's request: viewport `maximum-scale=1, user-scalable=no` in
+`app/layout.tsx`; `touch-action: pan-x pan-y` (no pinch, no double-tap); and `components/NoZoom.tsx`, which cancels
+Safari's gesture events and two-finger touchmoves because iOS ignores `user-scalable=no`; and `overflow-x: clip` on html/body so nothing
+can widen the page. Reason: on Chrome for iPhone, tapping the "אמא" toggle left the page zoomed out. Trade-off: nobody can pinch-zoom the
+site (an accessibility cost the user chose).
 
 Icon (2026-12-13): `app/icon.svg` is a cream ceramic plate seen from above (cobalt rim of 12 almond leaves + dots,
 sand well, 8-petal cobalt flower). `app/apple-icon.png` (180px, plate on sand) for the iPhone home screen, rendered
