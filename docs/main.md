@@ -21,7 +21,9 @@ photos (hashulchan, the reel frame) are gone. New recipes: same style, see recip
 
 Mom's recipes (2026-12-13): 29 recipes from links mom sent, all tagged **"אמא"** (a chip in the filter panel's
 "סוג" group). Steps rewritten in our own words, credit link in `source`, timers only from the source's own times.
-Photo prompts for all 29: [photo-prompts.md](photo-prompts.md). Five links couldn't be read and were skipped:
+Photos for all 29 generated in Gemini (driven through the user's Chrome) from [photo-prompts.md](photo-prompts.md);
+two were regenerated to match the recipe (carrot cake without frosting, siniyeh without tomatoes). Off-centre
+ones have `PLATE_FOCUS` entries. Originals are kept in `~/Downloads/gemini-used/`. Five links couldn't be read and were skipped:
 - Shufersal magazine "לביבות פירה ובשר רכות ומטריפות" (magazine closed; redirects to the shop)
 - imaot.co.il/Book/Page/113344 and /117630 (site not loading)
 - foodisgood.co.il "quick-olive-muffins" (site not loading)

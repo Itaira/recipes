@@ -8,6 +8,8 @@
     "ירקות"
   ],
   "source": "https://mutti.co.il/recipe/veg_lasagne/",
+  "image": "vegetable-lasagna.jpg",
+  "imageCredit": "נוצר בבינה מלאכותית (Gemini)",
   "ingredients": [
     {
       "title": "לרוטב",

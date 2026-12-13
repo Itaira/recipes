@@ -10,6 +10,8 @@
   "prepTime": "10 דקות",
   "cookTime": "20 דקות",
   "source": "https://www.10dakot.co.il/recipe/%D7%9E%D7%A8%D7%A7-%D7%A2%D7%92%D7%91%D7%A0%D7%99%D7%95%D7%AA/",
+  "image": "tomato-soup.jpg",
+  "imageCredit": "נוצר בבינה מלאכותית (Gemini)",
   "ingredients": [
     {
       "title": "למרק",

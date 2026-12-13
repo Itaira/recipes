@@ -51,6 +51,13 @@ export const PLATE_FOCUS: Record<string, { x: number; y: number; zoom: number; a
   "french-onion-soup-2.jpg": { x: 0.345, y: 0.56, zoom: 1.45 },
   "creamy-caramelised-onion-spaghetti-2.jpg": { x: 0.458, y: 0.485, zoom: 1.4 },
   "beer-braised-beef.jpg": { x: 0.44, y: 0.51, zoom: 1.4 },
+  "onion-quiche.jpg": { x: 0.37, y: 0.5, zoom: 1.25 },
+  "shepherds-pie.jpg": { x: 0.42, y: 0.48, zoom: 1.2 },
+  "vegetable-lasagna.jpg": { x: 0.37, y: 0.46, zoom: 1.2 },
+  "spinach-pie.jpg": { x: 0.55, y: 0.45, zoom: 1.2 },
+  "siniyeh.jpg": { x: 0.44, y: 0.55, zoom: 1.15 },
+  "gluten-free-carrot-cake.jpg": { x: 0.33, y: 0.48, zoom: 1.25 },
+  "quick-tiramisu.jpg": { x: 0.36, y: 0.66, zoom: 1.5 },
 };
 
 /**
