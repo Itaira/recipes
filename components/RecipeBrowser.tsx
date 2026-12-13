@@ -231,6 +231,8 @@ function countBy(lists: string[][]) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "he"));
 }
 
+const MOM = "אמא";
+
 export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] }) {
   const [query, setQuery] = useState("");
   const view = useSyncExternalStore(subscribeView, readView, () => "tiles" as View);
@@ -240,6 +242,9 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
   const [panelQuery, setPanelQuery] = useState("");
 
   const allTags = useMemo(() => countBy(recipes.map((r) => r.tags)), [recipes]);
+  // Mom's recipes get their own one-tap toggle beside the filter button, so the tag stays out of the panel.
+  const panelTags = allTags.filter(([t]) => t !== MOM);
+  const momCount = recipes.filter((r) => r.tags.includes(MOM)).length;
   const allIngredients = useMemo(() => countBy(recipes.map((r) => r.ingredientIndex)), [recipes]);
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -253,6 +258,8 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
         words.every((w) => r.searchText.includes(w)),
     );
   const activeCount = activeTags.length + activeIngredients.length;
+  const momOn = activeTags.includes(MOM);
+  const panelCount = activeCount - (momOn ? 1 : 0);
   const filtering = activeCount > 0 || words.length > 0;
 
   const toggle = (set: typeof setActiveTags) => (x: string) =>
@@ -284,9 +291,9 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
             <label htmlFor="recipe-search" className="sr-only">
               חיפוש מתכונים
             </label>
-            <div className="flex gap-2 sm:gap-3">
+            <div className="flex gap-1.5 sm:gap-3">
               <div className="relative min-w-0 flex-1">
-                <IconSearch className="pointer-events-none absolute inset-y-0 start-4 my-auto size-6 text-cobalt" />
+                <IconSearch className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-5 text-cobalt sm:start-4 sm:size-6" />
                 <input
                   id="recipe-search"
                   type="search"
@@ -294,7 +301,7 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="חיפוש מתכון או מצרך…"
                   autoComplete="off"
-                  className="h-16 w-full rounded-[4px] border-[1.5px] border-cobalt/70 bg-paper ps-13 pe-4 text-lg text-ink placeholder:text-muted focus:border-cobalt focus:outline-3 focus:outline-offset-2 focus:outline-pomegranate"
+                  className="h-16 w-full rounded-[4px] border-[1.5px] border-cobalt/70 bg-paper ps-11 pe-3 text-base text-ink sm:ps-13 sm:pe-4 sm:text-lg placeholder:text-muted focus:border-cobalt focus:outline-3 focus:outline-offset-2 focus:outline-pomegranate"
                 />
               </div>
               <button
@@ -302,20 +309,36 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
                 onClick={() => setPanelOpen((o) => !o)}
                 aria-expanded={panelOpen}
                 aria-controls="filter-panel"
-                className={`inline-flex h-16 shrink-0 items-center gap-2 rounded-[4px] border-[1.5px] px-4 text-lg font-medium transition-colors duration-150 sm:px-5 ${
-                  panelOpen || activeCount > 0
+                className={`inline-flex h-16 shrink-0 items-center gap-2 rounded-[4px] border-[1.5px] px-3.5 text-lg font-medium transition-colors duration-150 sm:px-5 ${
+                  panelOpen || panelCount > 0
                     ? "border-cobalt bg-cobalt text-white"
                     : "border-cobalt/70 bg-paper text-cobalt hover:border-cobalt"
                 }`}
               >
                 <IconFilter className="size-6" />
                 <span className="max-sm:sr-only">סינון</span>
-                {activeCount > 0 && (
+                {panelCount > 0 && (
                   <span className="tnum inline-flex size-6 items-center justify-center rounded-full bg-pomegranate text-sm text-white">
-                    {activeCount}
+                    {panelCount}
                   </span>
                 )}
               </button>
+              {momCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => toggleTag(MOM)}
+                  aria-pressed={momOn}
+                  aria-label={`המתכונים של אמא (${momCount})`}
+                  className={`inline-flex h-16 shrink-0 items-center gap-2 rounded-[4px] border-[1.5px] px-3.5 text-lg font-semibold transition-colors duration-150 sm:px-5 ${
+                    momOn
+                      ? "border-pomegranate bg-pomegranate text-white"
+                      : "border-pomegranate/70 bg-paper text-pomegranate hover:border-pomegranate"
+                  }`}
+                >
+                  אמא
+                  <span className={`tnum text-sm font-normal max-sm:hidden ${momOn ? "text-white/85" : "text-muted"}`}>{momCount}</span>
+                </button>
+              )}
             </div>
 
             {panelOpen && (
@@ -356,22 +379,22 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
                     ))
                   )}
                 </div>
-                {allTags.length > 0 && (
+                {panelTags.length > 0 && (
                   <>
                     <h3 className="mt-5 font-serif text-xl font-bold text-cobalt">סוג</h3>
                     <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="סוג">
-                      {allTags.map(([tag, count]) => (
+                      {panelTags.map(([tag, count]) => (
                         <FilterChip key={tag} label={tag} count={count} on={activeTags.includes(tag)} onClick={() => toggleTag(tag)} />
                       ))}
                     </div>
                   </>
                 )}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                  {activeCount > 0 ? (
+                  {panelCount > 0 ? (
                     <button
                       type="button"
                       onClick={() => {
-                        setActiveTags([]);
+                        setActiveTags((cur) => cur.filter((t) => t === MOM));
                         setActiveIngredients([]);
                       }}
                       className="btn btn-quiet underline underline-offset-4"
@@ -388,9 +411,9 @@ export default function RecipeBrowser({ recipes }: { recipes: RecipeSummary[] })
               </div>
             )}
 
-            {!panelOpen && activeCount > 0 && (
+            {!panelOpen && panelCount > 0 && (
               <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="סינון פעיל">
-                {[...activeIngredients.map((x) => ["i", x] as const), ...activeTags.map((x) => ["t", x] as const)].map(([kind, x]) => (
+                {[...activeIngredients.map((x) => ["i", x] as const), ...activeTags.filter((x) => x !== MOM).map((x) => ["t", x] as const)].map(([kind, x]) => (
                   <button
                     key={kind + x}
                     type="button"

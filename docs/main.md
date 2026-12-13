@@ -19,8 +19,9 @@ Photos (2026-12-13): all 4 recipes have AI photos made by the user in Gemini fro
 art direction (sand linen, cobalt-and-white ceramics), saved as `public/images/<slug>.jpg` at 1600px. The borrowed
 photos (hashulchan, the reel frame) are gone. New recipes: same style, see recipe-format.md step 4.
 
-Mom's recipes (2026-12-13): 29 recipes from links mom sent, all tagged **"אמא"** (a chip in the filter panel's
-"סוג" group). Steps rewritten in our own words, credit link in `source`, timers only from the source's own times.
+Mom's recipes (2026-12-13): 29 recipes from links mom sent, all tagged **"אמא"**. The tag has its own one-tap
+toggle button beside the filter button (pomegranate when on) and is left out of the filter panel; the filter
+button's badge and the panel's "ניקוי הסינון" ignore it. Steps rewritten in our own words, credit link in `source`, timers only from the source's own times.
 Photos for all 29 generated in Gemini (driven through the user's Chrome) from [photo-prompts.md](photo-prompts.md);
 two were regenerated to match the recipe (carrot cake without frosting, siniyeh without tomatoes). Off-centre
 ones have `PLATE_FOCUS` entries. Originals are kept in `~/Downloads/gemini-used/`. Five links couldn't be read and were skipped:
