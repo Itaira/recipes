@@ -32,6 +32,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#F3EADB",
+  // The user asked for no zoom: keep the page at 100% so the phone never zooms it in or out on its own.
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -38,9 +38,13 @@ html {
   background: var(--sand);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
+  /* No double-tap zoom (taps stay instant), and nothing may widen the page past the screen. */
+  touch-action: manipulation;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background: var(--sand);
   color: var(--ink);
   font-family: var(--font-sans);
