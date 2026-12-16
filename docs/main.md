@@ -104,3 +104,7 @@ them as files and redeploys. There is no database, login, or in-app editing.
 
 `vercel deploy --prod` from the repo root. Project `recipes` (Vercel scope itairas-projects), linked via `.vercel/` (git-ignored).
 Production URL: https://recipes-azure-seven.vercel.app (public).
+
+## GitHub (2026-12-17)
+
+Uploaded to GitHub as `Itaira/recipes`. `README.md` is the portfolio page; screenshots in `.github/readme/` are from the live site.
